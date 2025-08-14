@@ -1,0 +1,8 @@
+Date,Location,MinTemp,MaxTemp,Rainfall,Evaporation,Sunshine,WindGustDir,WindGustSpeed,WindDir9am,WindDir3pm,WindSpeed9am,WindSpeed3pm,Humidity9am,Humidity3pm,Pressure9am,Pressure3pm,Cloud9am,Cloud3pm,Temp9am,Temp3pm,RainToday,RainTomorrow
+2024-03-01,Sydney,18.2,27.6,0.0,6.0,8.0,NE,41,N,NE,9,17,62,55,1014.2,1011.8,3,4,22.4,26.1,No,No
+2024-03-02,Sydney,19.1,28.0,0.4,5.2,9.5,N,35,N,NE,11,20,60,52,1012.8,1010.3,2,3,23.1,27.0,No,No
+2024-03-03,Sydney,20.3,25.4,8.6,4.1,5.0,ENE,50,NE,E,13,19,72,68,1011.5,1008.4,6,7,21.8,24.2,Yes,Yes
+2024-03-04,Sydney,17.0,24.0,2.0,3.6,7.5,E,44,E,ENE,12,18,70,63,1013.7,1011.2,5,5,20.0,23.4,Yes,No
+2024-03-05,Sydney,16.4,26.7,0.0,6.3,10.2,NE,39,N,NE,8,16,58,50,1015.1,1013.9,3,2,21.2,25.8,No,No
+2024-03-06,Sydney,15.8,23.5,5.2,3.8,6.8,SE,55,ESE,E,14,22,75,71,1012.6,1010.1,7,7,19.6,22.1,Yes,Yes
+2024-03-07,Sydney,18.0,27.1,0.0,5.5,9.0,NNE,37,N,NE,10,18,63,57,1014.8,1012.9,3,3,22.0,26.5,No,No
