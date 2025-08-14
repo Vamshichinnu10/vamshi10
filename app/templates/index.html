@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>AI Resume Analyzer</title>
+	<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+	<div class="container">
+		<h1>AI Resume Analyzer</h1>
+		<p>Upload your resume (PDF/DOCX/TXT) or paste text, add a job description, and get insights.</p>
+
+		<form action="/analyze" method="post" enctype="multipart/form-data" class="card">
+			<div class="grid">
+				<div>
+					<label for="resume_file">Resume file</label>
+					<input type="file" id="resume_file" name="resume_file" accept=".pdf,.docx,.txt" />
+				</div>
+				<div>
+					<label for="resume_text">Or paste resume text</label>
+					<textarea id="resume_text" name="resume_text" rows="10" placeholder="Paste your resume text here..."></textarea>
+				</div>
+			</div>
+
+			<label for="job_description">Job description</label>
+			<textarea id="job_description" name="job_description" rows="10" placeholder="Paste the job description here..." required></textarea>
+
+			<div class="row">
+				<label class="checkbox">
+					<input type="checkbox" name="use_llm" value="true" /> Enable LLM suggestions (requires API key)
+				</label>
+				<select name="model">
+					<option value="">Model (optional)</option>
+					<option value="gpt-4o-mini">gpt-4o-mini</option>
+					<option value="gpt-4o">gpt-4o</option>
+				</select>
+			</div>
+
+			<button type="submit">Analyze</button>
+		</form>
+
+		<footer>
+			<small>Tip: You'll get the best results if you tailor your resume to each job.</small>
+		</footer>
+	</div>
+
+	<script>
+		const fileInput = document.getElementById('resume_file');
+		const textArea = document.getElementById('resume_text');
+		fileInput.addEventListener('change', () => {
+			if (fileInput.files.length > 0) {
+				textArea.value = '';
+			}
+		});
+		textArea.addEventListener('input', () => {
+			if (textArea.value.trim().length > 0) {
+				fileInput.value = '';
+			}
+		});
+	</script>
+</body>
+</html>
