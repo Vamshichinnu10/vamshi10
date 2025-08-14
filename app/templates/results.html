@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Results - AI Resume Analyzer</title>
+	<link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+	<div class="container">
+		<a href="/" class="back">← New analysis</a>
+		<h1>Analysis Results</h1>
+
+		<div class="grid">
+			<div class="card">
+				<h3>Overall match</h3>
+				<p class="score">{{ '%.1f' % (result.similarity * 100) }}%</p>
+				<p class="muted">Cosine similarity of TF‑IDF vectors</p>
+			</div>
+			<div class="card">
+				<h3>Skill coverage</h3>
+				<p class="score">{{ '%.1f' % (result.skills_coverage * 100) }}%</p>
+				<p class="muted">Based on common tech/business skills</p>
+			</div>
+		</div>
+
+		<div class="grid">
+			<div class="card">
+				<h3>Top resume keywords</h3>
+				<ul>
+					{% for kw in result.top_resume_keywords %}
+					<li>{{ kw }}</li>
+					{% endfor %}
+				</ul>
+			</div>
+			<div class="card">
+				<h3>Top job keywords</h3>
+				<ul>
+					{% for kw in result.top_job_keywords %}
+					<li>{{ kw }}</li>
+					{% endfor %}
+				</ul>
+			</div>
+		</div>
+
+		<div class="grid">
+			<div class="card">
+				<h3>Missing keywords</h3>
+				{% if result.missing_keywords %}
+				<ul>
+					{% for kw in result.missing_keywords %}
+					<li class="missing">{{ kw }}</li>
+					{% endfor %}
+				</ul>
+				{% else %}
+				<p>None 🎉</p>
+				{% endif %}
+			</div>
+			<div class="card">
+				<h3>Skill gaps</h3>
+				{% if result.missing_skills %}
+				<ul>
+					{% for s in result.missing_skills %}
+					<li class="missing">{{ s }}</li>
+					{% endfor %}
+				</ul>
+				{% else %}
+				<p>None 🎉</p>
+				{% endif %}
+			</div>
+		</div>
+
+		<div class="card">
+			<h3>Suggestions</h3>
+			<ul>
+				{% for s in result.suggestions %}
+				<li>{{ s }}</li>
+				{% endfor %}
+			</ul>
+		</div>
+
+		{% if llm_output %}
+		<div class="card">
+			<h3>LLM suggestions</h3>
+			<pre class="llm">{{ llm_output }}</pre>
+		</div>
+		{% endif %}
+
+		<div class="grid">
+			<div class="card">
+				<h3>Resume excerpt</h3>
+				<pre>{{ resume_excerpt }}</pre>
+			</div>
+			<div class="card">
+				<h3>Job description excerpt</h3>
+				<pre>{{ job_excerpt }}</pre>
+			</div>
+		</div>
+	</div>
+</body>
+</html>
